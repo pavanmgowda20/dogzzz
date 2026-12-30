@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dogz — Community Dog ID Directory</title>
+  <meta name="description" content="Directory of registered community dogs with QR identification profile pages.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main class="card">
+      <header class="topbar">
+        <a href="index.html" class="brand">Dogz</a>
+        <span class="topbar-link">3 Registered</span>
+      </header>
+
+      <div class="content">
+        <div class="index-intro">
+          <h1 class="index-title">Registered Dogs</h1>
+          <p class="index-subtitle">
+            Tap any dog below to view their public QR profile page with vaccination dates, donor info, and caretaker details.
+          </p>
+        </div>
+
+        <div class="dog-list">
+          <a class="dog-item" href="bella.html">
+            <img class="dog-item-thumb" src="images/bella.jpg" alt="Bella">
+            <div class="dog-item-info">
+              <div class="dog-item-name">Bella</div>
+              <div class="dog-item-meta">Tag ID 1-1047 · Donor: Ananya Sharma</div>
+              <span class="dog-item-badge status-pill--ok">Up to date</span>
+            </div>
+            <span class="dog-item-arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="dog-item" href="rocky.html">
+            <img class="dog-item-thumb" src="images/rocky.jpg" alt="Rocky">
+            <div class="dog-item-info">
+              <div class="dog-item-name">Rocky</div>
+              <div class="dog-item-meta">Tag ID 1-1048 · Donor: Vikram &amp; Priya Nair</div>
+              <span class="dog-item-badge status-pill--ok">Up to date</span>
+            </div>
+            <span class="dog-item-arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="dog-item" href="milo.html">
+            <img class="dog-item-thumb" src="images/milo.jpg" alt="Milo">
+            <div class="dog-item-info">
+              <div class="dog-item-name">Milo</div>
+              <div class="dog-item-meta">Tag ID 1-1049 · Donor: Kavitha Reddy</div>
+              <span class="dog-item-badge status-pill--warn">Booster due soon</span>
+            </div>
+            <span class="dog-item-arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+
+        <div class="url-helper">
+          <strong>Pages ready for QR codes</strong>
+          Host this folder on GitHub Pages, Netlify, or Vercel, then convert each page URL into a QR code:
+          <ul class="url-list">
+            <li class="url-row">
+              <span class="url-code" data-file="bella.html">bella.html</span>
+              <button class="copy-btn" type="button" onclick="copyPageUrl(this, 'bella.html')">Copy URL</button>
+            </li>
+            <li class="url-row">
+              <span class="url-code" data-file="rocky.html">rocky.html</span>
+              <button class="copy-btn" type="button" onclick="copyPageUrl(this, 'rocky.html')">Copy URL</button>
+            </li>
+            <li class="url-row">
+              <span class="url-code" data-file="milo.html">milo.html</span>
+              <button class="copy-btn" type="button" onclick="copyPageUrl(this, 'milo.html')">Copy URL</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dogz ID System</span>
+        <span>3 Profiles</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function resolveUrl(file) {
+      return new URL(file, window.location.href).href;
+    }
+
+    document.querySelectorAll('.url-code[data-file]').forEach(function (el) {
+      if (window.location.protocol.startsWith('http')) {
+        el.textContent = resolveUrl(el.dataset.file);
+      }
+    });
+
+    function copyPageUrl(button, file) {
+      var target = window.location.protocol.startsWith('http') ? resolveUrl(file) : file;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(target).then(function () {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = 'Copy URL'; }, 1500);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

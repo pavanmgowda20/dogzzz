@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-outer: #EFECE6;
+  --bg-card: #FAF8F3;
+  --brand-green: #123027;
+  --brand-gold: #EAD8A4;
+  --text-primary: #141A17;
+  --text-secondary: #5F6A64;
+  --divider: #E9E4D8;
+  --badge-ok-bg: #D8EFE0;
+  --badge-ok-text: #1B5437;
+  --badge-warn-bg: #FBECC9;
+  --badge-warn-text: #7D4F0A;
+  --surface-subtle: #F2EEE4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 480px) {
+  .page-shell {
+    padding: 24px 16px;
+  }
+
+  .card {
+    min-height: auto;
+    border-radius: 0;
+    box-shadow: 0 12px 36px rgba(18, 48, 39, 0.08);
+    overflow: hidden;
+  }
+}
+
+/* Header */
+.topbar {
+  background-color: var(--brand-green);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: var(--brand-gold);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.topbar-link {
+  color: rgba(234, 216, 164, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topbar-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+/* Main Content */
+.content {
+  padding: 20px 22px 28px;
+  flex: 1;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+  margin-bottom: 20px;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Identity Block */
+.dog-name {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.tag-id {
+  margin-top: 6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.status-pill--ok {
+  background-color: var(--badge-ok-bg);
+  color: var(--badge-ok-text);
+}
+
+.status-pill--warn {
+  background-color: var(--badge-warn-bg);
+  color: var(--badge-warn-text);
+}
+
+/* Detail Sections */
+.section {
+  margin-top: 26px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.detail-list {
+  list-style: none;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+  word-break: break-word;
+}
+
+.detail-value a {
+  color: var(--brand-green);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(18, 48, 39, 0.25);
+}
+
+.detail-value a:hover {
+  border-bottom-color: var(--brand-green);
+}
+
+.detail-value--muted {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Donor highlight note */
+.donor-card {
+  margin-top: 8px;
+  padding: 14px 16px;
+  background-color: var(--surface-subtle);
+  border-radius: 12px;
+  border: 1px solid var(--divider);
+}
+
+.donor-card .detail-row {
+  padding: 10px 0;
+}
+
+.donor-card .detail-row:first-child {
+  padding-top: 0;
+}
+
+.donor-card .detail-row:last-child {
+  padding-bottom: 0;
+}
+
+/* Primary action button */
+.action-group {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-primary {
+  background-color: var(--brand-green);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--divider);
+}
+
+.btn-secondary:hover {
+  background-color: #EAE4D7;
+}
+
+/* Notes */
+.note-box {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Footer */
+.footer {
+  padding: 16px 22px 24px;
+  border-top: 1px solid var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.footer a {
+  color: var(--brand-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Index Directory Page */
+.index-intro {
+  margin-bottom: 20px;
+}
+
+.index-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.index-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.dog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dog-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--divider);
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.dog-item:hover {
+  border-color: var(--brand-green);
+  transform: translateY(-1px);
+}
+
+.dog-item-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--surface-subtle);
+}
+
+.dog-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dog-item-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dog-item-meta {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.dog-item-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.dog-item-arrow {
+  font-size: 18px;
+  color: var(--text-secondary);
+  padding-right: 4px;
+}
+
+.url-helper {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.url-helper strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.url-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.url-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.url-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: var(--brand-green);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-btn {
+  border: none;
+  background-color: var(--brand-green);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+
+.copy-btn:hover {
+  opacity: 0.9;
+}
